@@ -1,3 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["lib", "x"]
+members = [
+    "lib",
+    "x",
+    "day-01",
+]
