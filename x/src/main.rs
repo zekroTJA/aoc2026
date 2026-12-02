@@ -35,6 +35,7 @@ enum Cmd {
     Init,
 
     /// Create a new day project and download its input.
+    #[command(visible_alias = "n")]
     New {
         /// Day to create. Defaults to the day after the latest existing one.
         #[arg(short, long)]
@@ -45,6 +46,7 @@ enum Cmd {
     },
 
     /// Check and commit (and push) the latest day solution.
+    #[command(visible_alias = "c")]
     Commit {
         /// Do not push after committing.
         #[arg(long)]
@@ -52,6 +54,7 @@ enum Cmd {
     },
 
     /// Run all unit tests.
+    #[command(visible_alias = "t")]
     Test {
         /// Additional arguments passed to `cargo test`.
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
