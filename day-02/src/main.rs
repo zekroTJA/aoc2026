@@ -30,7 +30,14 @@ fn rearranged_distance<S: AsRef<str>>(instructions: S) -> usize {
 
     let mut distance = 0;
     let mut last = 'r';
-    for c in "rvbgyo".chars() {
+    for c in COLORS
+        .chars()
+        .rev()
+        .cycle()
+        .skip(COLORS.len() - 1)
+        .take(COLORS.len())
+    {
+        dbg!(c);
         if let Some(count) = distribution.get(&c) {
             distance += count * 6 - (6 - color_distance(last, c));
             last = c;
