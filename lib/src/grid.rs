@@ -29,6 +29,20 @@ where
         }
         Some(self.rows()[y as usize][x as usize])
     }
+
+    pub fn flip(grid: &[Vec<T>]) -> Self {
+        let mut rows = vec![];
+
+        for x in 0..grid[0].len() {
+            let mut row = vec![];
+            for line in grid {
+                row.push(line[x])
+            }
+            rows.push(row);
+        }
+
+        Self { rows }
+    }
 }
 
 impl<S> From<S> for Grid<char>
@@ -44,18 +58,4 @@ where
                 .collect(),
         }
     }
-}
-
-pub fn flip_grid<T: Copy>(grid: &[Vec<T>]) -> Vec<Vec<T>> {
-    let mut new = vec![];
-
-    for x in 0..grid[0].len() {
-        let mut row = vec![];
-        for line in grid {
-            row.push(line[x])
-        }
-        new.push(row);
-    }
-
-    new
 }
