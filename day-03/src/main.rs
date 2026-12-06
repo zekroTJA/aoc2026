@@ -4,7 +4,7 @@ use std::collections::HashSet;
 fn main() {
     let input: String = lib::read_input!();
 
-    let grid: Grid<char> = input.into();
+    let grid: Grid<char> = input.as_str().into();
 
     p1!(count_squares(&grid, find_squares_from_pos));
     p2!(count_squares(&grid, find_squares_from_pos_rotaed));
