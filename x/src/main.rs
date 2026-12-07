@@ -67,7 +67,7 @@ enum Cmd {
         args: Vec<String>,
     },
 
-    /// Run a solution with user input (also runs test input if present).
+    /// Run a solution with user input (also runs test input if present, unless --input).
     #[command(visible_alias = "r")]
     Run(RunArgs),
 }
@@ -77,8 +77,11 @@ struct RunArgs {
     /// Day to run. Defaults to the latest day.
     day: Option<u32>,
     /// Only run with the test input.
-    #[arg(short, long)]
+    #[arg(short, long, conflicts_with = "input")]
     test: bool,
+    /// Only run with the real input (skip the test input).
+    #[arg(short, long, conflicts_with = "test")]
+    input: bool,
     /// Build and run in release mode.
     #[arg(short, long)]
     release: bool,
@@ -237,7 +240,7 @@ fn cmd_run_day(args: RunArgs) -> Result<()> {
     let has_test_input =
         fs::metadata(Path::new(&name).join("test_input.txt")).is_ok_and(|m| m.len() > 0);
 
-    if args.test || has_test_input {
+    if args.test || (has_test_input && !args.input) {
         println!(
             "\n{}",
             "----- Test Input -----"
