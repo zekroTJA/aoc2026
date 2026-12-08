@@ -17,3 +17,4 @@ If you want to use my template, [feel free to do so](https://github.com/zekroTJA
 | 05  | ★★    | [Rhythmic Factory](https://adventofcode.com/2026/day/5)     | [Solution](./day-05/src/main.rs) |
 | 06  | ★★    | [Obscured Airfield](https://adventofcode.com/2026/day/6)    | [Solution](./day-06/src/main.rs) |
 | 07  | ★☆    | [Lava Flows](https://adventofcode.com/2026/day/7)           | [Solution](./day-07/src/main.rs) |
+| 07  | ★★    | [Word Pass](https://adventofcode.com/2026/day/8)            | [Solution](./day-08/src/main.rs) |
