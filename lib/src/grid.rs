@@ -33,6 +33,18 @@ where
         }
         return None;
     }
+
+    pub fn find_all(&self, v: &T) -> Vec<(isize, isize)> {
+        let mut res = vec![];
+        for y in 0..self.height() {
+            for x in 0..self.width() {
+                if &self.rows[y as usize][x as usize] == v {
+                    res.push((x, y));
+                }
+            }
+        }
+        res
+    }
 }
 
 impl<T> Grid<T>
@@ -322,7 +334,8 @@ mod test {
         assert_eq!(input.flip_axis().rotate_cw(), input.mirror_horizontal());
     }
 
-    // mirror_vertical: flip top <-> bottom, i.e. reverse the row order; each row stays as is.
+    // mirror_vertical: flip top <-> bottom, i.e. reverse the row order; each
+    // row stays as is.
 
     #[test]
     fn mirror_vertical_1x1() {
@@ -414,7 +427,8 @@ mod test {
 
     #[test]
     fn mirror_vertical_matches_rotate_cw_then_flip_axis() {
-        // rotating clockwise and then transposing is the same as a top-bottom mirror
+        // rotating clockwise and then transposing is the same as a top-bottom
+        // mirror
         let input = Grid::from(vec![vec![1, 2, 3], vec![4, 5, 6]]);
         assert_eq!(input.rotate_cw().flip_axis(), input.mirror_vertical());
     }
